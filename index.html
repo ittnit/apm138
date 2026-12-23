@@ -43,6 +43,13 @@
   }
   fr.addEventListener('load', function () { ld.classList.add('off'); });
   window.addEventListener('hashchange', function () { if (location.hash) load(); });
+  // คำสั่งจาก Portal ที่อยู่ในกรอบ: เปิดระบบย่อยภายในกรอบเดิม (ไม่ต้องโหลดหน้าครอบใหม่)
+  window.addEventListener('message', function (e) {
+    if (!/\.googleusercontent\.com$/.test(e.origin)) return;
+    var d = e.data || {};
+    if (d.apm === 'go' && ALLOW.test(String(d.url || ''))) { ld.classList.remove('off'); fr.src = withWrap(String(d.url)); }
+    else if (d.apm === 'home') { ld.classList.remove('off'); fr.src = withWrap(PORTAL); }
+  });
   load();
 })();
 </script>
